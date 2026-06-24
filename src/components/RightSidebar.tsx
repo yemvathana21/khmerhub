@@ -40,7 +40,7 @@ export default function RightSidebar({ onSelectCategory, selectedCategory }: Rig
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 gap-6">
       {/* Popular Categories */}
       <div id="popular-categories-card" className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 p-5 shadow-xs transition-colors duration-200">
         <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-4">Popular Categories</h3>

@@ -409,10 +409,10 @@ export default function App() {
         )}
 
         {/* 3-Column Core Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start">
           
           {/* Left Sidebar (Filters, Ads Store, Location) */}
-          <div className="lg:col-span-3 space-y-6 lg:sticky lg:top-24">
+          <div className="md:col-span-4 lg:col-span-3 space-y-6 lg:sticky lg:top-24">
             <LeftSidebar
               locations={CAMBODIA_LOCATIONS}
               selectedLocation={selectedLocation}
@@ -423,7 +423,7 @@ export default function App() {
           </div>
 
           {/* Middle Content Column (Featured Ads Grid) */}
-          <div id="featured-ads-section" className="lg:col-span-6 space-y-6">
+          <div id="featured-ads-section" className="md:col-span-8 lg:col-span-6 space-y-6">
             <AdGrid
               ads={filteredAds}
               wishlist={wishlist}
@@ -445,7 +445,7 @@ export default function App() {
           </div>
 
           {/* Right Sidebar (Popular list, Promo banner, Why Choose Us) */}
-          <div className="lg:col-span-3 space-y-6 lg:sticky lg:top-24">
+          <div className="md:col-span-12 lg:col-span-3 space-y-6 lg:sticky lg:top-24">
             <RightSidebar
               onSelectCategory={setSelectedCategory}
               selectedCategory={selectedCategory}

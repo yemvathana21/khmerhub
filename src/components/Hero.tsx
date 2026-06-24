@@ -142,7 +142,7 @@ export default function Hero({ onOpenPostAd, onExploreAds }: HeroProps) {
             initial={{ x: 50, y: 30, opacity: 0 }}
             animate={{ x: 0, y: 0, opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.8 }}
-            className="absolute right-0 bottom-4 w-44 h-72 sm:w-48 sm:h-80 bg-slate-950 rounded-[32px] p-2 shadow-2xl border-[3px] border-slate-800 flex flex-col overflow-hidden"
+            className="hidden sm:flex absolute right-0 bottom-4 w-44 h-72 sm:w-48 sm:h-80 bg-slate-950 rounded-[32px] p-2 shadow-2xl border-[3px] border-slate-800 flex-col overflow-hidden"
           >
             {/* Speaker & camera cutout (notch) */}
             <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-16 h-3.5 bg-slate-950 rounded-full flex items-center justify-between px-2.5 z-30">

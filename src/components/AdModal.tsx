@@ -58,7 +58,7 @@ export default function AdModal({ ad, onClose, wishlist, onToggleWishlist }: AdM
         </button>
 
         {/* Left Side: Large Product Image */}
-        <div className="md:w-1/2 bg-gray-50 dark:bg-slate-950 relative min-h-[250px] md:h-auto flex items-center justify-center overflow-hidden transition-colors duration-200">
+        <div className="w-full md:w-1/2 bg-gray-50 dark:bg-slate-950 relative min-h-[200px] sm:min-h-[250px] md:h-auto flex items-center justify-center overflow-hidden transition-colors duration-200 animate-fade-in">
           <img
             src={ad.imageUrl}
             alt={ad.title}
@@ -71,7 +71,7 @@ export default function AdModal({ ad, onClose, wishlist, onToggleWishlist }: AdM
         </div>
 
         {/* Right Side: Details & Actions */}
-        <div className="md:w-1/2 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto max-h-[80vh] md:max-h-[90vh]">
+        <div className="w-full md:w-1/2 p-5 sm:p-8 flex flex-col justify-between md:overflow-y-auto md:max-h-[90vh]">
           <div className="space-y-5">
             {/* Metadata (Views, Condition) */}
             <div className="flex flex-wrap items-center gap-3">
