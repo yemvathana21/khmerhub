@@ -59,6 +59,10 @@ export default function App() {
   const [selectedLocation, setSelectedLocation] = useState("All");
   const [priceRange, setPriceRange] = useState({ min: 0, max: 40000 });
   const [activeTab, setActiveTab] = useState<"All" | "Popular" | "Recent">("All");
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    const saved = localStorage.getItem("marketplace_theme");
+    return saved ? saved === "dark" : false;
+  });
 
   // --- Modal Visibilities ---
   const [selectedAd, setSelectedAd] = useState<Ad | null>(null);
@@ -90,6 +94,17 @@ export default function App() {
       localStorage.removeItem("marketplace_user");
     }
   }, [currentUser]);
+
+  // Sync dark mode class
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("marketplace_theme", "dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("marketplace_theme", "light");
+    }
+  }, [darkMode]);
 
   // --- Core Handlers ---
   const handleToggleWishlist = (adId: string) => {
@@ -297,7 +312,7 @@ export default function App() {
   const categoryNames = ["Vehicles", "Property", "Electronics", "Mobile Phones", "Home & Garden", "Fashion", "Jobs", "Services", "Pets"];
 
   return (
-    <div className="min-h-screen bg-slate-50/50 text-slate-700 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 flex flex-col font-sans selection:bg-blue-600 selection:text-white transition-colors duration-200">
       
       {/* Header component */}
       <Header
@@ -314,6 +329,8 @@ export default function App() {
         currentUser={currentUser}
         onLogout={handleLogout}
         onOpenWishlist={() => setWishlistOpen(true)}
+        darkMode={darkMode}
+        onToggleDarkMode={() => setDarkMode(!darkMode)}
       />
 
       {/* Categories Horizontal bar */}
@@ -340,15 +357,15 @@ export default function App() {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-blue-50/50 border border-blue-100 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-3"
+            className="bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/50 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-3 transition-colors duration-200"
           >
             <div className="flex items-center gap-2.5">
-              <div className="p-2 bg-blue-100 text-blue-600 rounded-lg">
+              <div className="p-2 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-lg">
                 <Search className="w-4 h-4" />
               </div>
               <div className="space-y-0.5">
-                <h4 className="text-xs font-bold text-slate-900">Active Filters Applied</h4>
-                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">
+                <h4 className="text-xs font-bold text-slate-900 dark:text-white">Active Filters Applied</h4>
+                <p className="text-[10px] text-gray-400 dark:text-slate-500 font-bold uppercase tracking-wider">
                   Found {filteredAds.length} matching listings
                 </p>
               </div>
@@ -356,23 +373,23 @@ export default function App() {
 
             <div className="flex flex-wrap gap-2 items-center">
               {selectedCategory !== "All" && (
-                <span className="bg-white border border-gray-100 text-[10px] font-bold text-gray-600 px-3 py-1.5 rounded-full shadow-3xs flex items-center gap-1">
-                  Category: <b className="text-blue-600 font-black">{selectedCategory}</b>
+                <span className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 text-[10px] font-bold text-gray-600 dark:text-slate-300 px-3 py-1.5 rounded-full shadow-3xs flex items-center gap-1">
+                  Category: <b className="text-blue-600 dark:text-blue-400 font-black">{selectedCategory}</b>
                 </span>
               )}
               {selectedLocation !== "All" && (
-                <span className="bg-white border border-gray-100 text-[10px] font-bold text-gray-600 px-3 py-1.5 rounded-full shadow-3xs flex items-center gap-1">
-                  Location: <b className="text-blue-600 font-black">{selectedLocation}</b>
+                <span className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 text-[10px] font-bold text-gray-600 dark:text-slate-300 px-3 py-1.5 rounded-full shadow-3xs flex items-center gap-1">
+                  Location: <b className="text-blue-600 dark:text-blue-400 font-black">{selectedLocation}</b>
                 </span>
               )}
               {searchQuery && (
-                <span className="bg-white border border-gray-100 text-[10px] font-bold text-gray-600 px-3 py-1.5 rounded-full shadow-3xs flex items-center gap-1">
-                  Query: <b className="text-blue-600 font-black">"{searchQuery}"</b>
+                <span className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 text-[10px] font-bold text-gray-600 dark:text-slate-300 px-3 py-1.5 rounded-full shadow-3xs flex items-center gap-1">
+                  Query: <b className="text-blue-600 dark:text-blue-400 font-black">"{searchQuery}"</b>
                 </span>
               )}
               {(priceRange.min > 0 || priceRange.max < 40000) && (
-                <span className="bg-white border border-gray-100 text-[10px] font-bold text-gray-600 px-3 py-1.5 rounded-full shadow-3xs flex items-center gap-1">
-                  Price: <b className="text-blue-600 font-black">${priceRange.min} - ${priceRange.max}</b>
+                <span className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 text-[10px] font-bold text-gray-600 dark:text-slate-300 px-3 py-1.5 rounded-full shadow-3xs flex items-center gap-1">
+                  Price: <b className="text-blue-600 dark:text-blue-400 font-black">${priceRange.min} - ${priceRange.max}</b>
                 </span>
               )}
 
@@ -383,7 +400,7 @@ export default function App() {
                   setSearchQuery("");
                   setPriceRange({ min: 0, max: 40000 });
                 }}
-                className="text-xs font-bold text-blue-600 hover:text-blue-700 underline ml-2 cursor-pointer"
+                className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 underline ml-2 cursor-pointer"
               >
                 Clear All
               </button>
@@ -440,13 +457,13 @@ export default function App() {
       </main>
 
       {/* Footer copyright */}
-      <footer className="w-full bg-white border-t border-gray-100 py-6 px-4 mt-16 text-center text-xs text-gray-400 font-bold">
+      <footer className="w-full bg-white dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 py-6 px-4 mt-16 text-center text-xs text-gray-400 dark:text-slate-500 font-bold transition-colors duration-200">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
           <p>© 2026 MarketPlace Inc. All rights reserved.</p>
           <div className="flex gap-4">
-            <a href="#" className="hover:text-blue-600 transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-blue-600 transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-blue-600 transition-colors">Site Map</a>
+            <a href="#" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Site Map</a>
           </div>
         </div>
       </footer>

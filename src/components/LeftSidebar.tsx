@@ -55,13 +55,13 @@ export default function LeftSidebar({
       {/* Collapsible Mobile Bar */}
       <button
         onClick={() => setIsMobileExpanded(!isMobileExpanded)}
-        className="w-full lg:hidden bg-white border border-gray-100 rounded-2xl p-4 shadow-xs flex items-center justify-between font-bold text-slate-800 hover:bg-gray-50 transition-colors cursor-pointer"
+        className="w-full lg:hidden bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 rounded-2xl p-4 shadow-xs flex items-center justify-between font-bold text-slate-800 dark:text-slate-100 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
       >
         <span className="flex items-center gap-2 text-xs">
           <SlidersHorizontal className="w-4 h-4 text-blue-600" />
           Filter & Location Controls
           {hasActiveFilters && (
-            <span className="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full text-[9px] font-black">Active</span>
+            <span className="bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-full text-[9px] font-black">Active</span>
           )}
         </span>
         {isMobileExpanded ? (
@@ -74,15 +74,15 @@ export default function LeftSidebar({
       {/* Filter Cards - Collapsible on Mobile, always open on Desktop */}
       <div className={`${isMobileExpanded ? "block" : "hidden"} lg:block space-y-6`}>
         {/* Location Filter Card */}
-        <div id="filter-location-card" className="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs">
-          <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <div id="filter-location-card" className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 p-5 shadow-xs">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
             <MapPin className="w-4 h-4 text-blue-600" /> Filter by Location
           </h3>
           <div className="relative">
             <select
               value={selectedLocation}
               onChange={(e) => setSelectedLocation(e.target.value)}
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-700 focus:outline-hidden focus:border-blue-500 focus:ring-1 focus:ring-blue-500 cursor-pointer appearance-none"
+              className="w-full bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-gray-700 dark:text-slate-300 focus:outline-hidden focus:border-blue-500 focus:ring-1 focus:ring-blue-500 cursor-pointer appearance-none"
             >
               <option value="All">Select Location (All)</option>
               {locations.map((loc) => (
@@ -98,8 +98,8 @@ export default function LeftSidebar({
         </div>
 
         {/* Price Range Filter Card */}
-        <div id="filter-price-card" className="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs">
-          <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <div id="filter-price-card" className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 p-5 shadow-xs">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
             <DollarSign className="w-4 h-4 text-blue-600" /> Price Range
           </h3>
           
@@ -112,9 +112,9 @@ export default function LeftSidebar({
               step="100"
               value={sliderVal}
               onChange={(e) => handleSliderChange(Number(e.target.value))}
-              className="w-full h-1.5 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-blue-600 focus:outline-hidden"
+              className="w-full h-1.5 bg-blue-100 dark:bg-blue-900/30 rounded-lg appearance-none cursor-pointer accent-blue-600 focus:outline-hidden"
             />
-            <div className="flex justify-between text-[10px] font-bold text-gray-400">
+            <div className="flex justify-between text-[10px] font-bold text-gray-400 dark:text-slate-500">
               <span>$0</span>
               <span>$40,000+</span>
             </div>
@@ -123,28 +123,28 @@ export default function LeftSidebar({
           {/* Inputs */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-gray-400 uppercase">Min Price</label>
+              <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase">Min Price</label>
               <div className="relative flex items-center">
-                <span className="absolute left-3 text-xs text-gray-400 font-bold">$</span>
+                <span className="absolute left-3 text-xs text-gray-400 dark:text-slate-500 font-bold">$</span>
                 <input
                   type="number"
                   placeholder="0"
                   value={minInput}
                   onChange={(e) => handleMinChange(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-6 pr-2 py-2 text-xs font-bold text-slate-800 focus:outline-hidden focus:border-blue-500"
+                  className="w-full bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl pl-6 pr-2 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-hidden focus:border-blue-500"
                 />
               </div>
             </div>
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-gray-400 uppercase">Max Price</label>
+              <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase">Max Price</label>
               <div className="relative flex items-center">
-                <span className="absolute left-3 text-xs text-gray-400 font-bold">$</span>
+                <span className="absolute left-3 text-xs text-gray-400 dark:text-slate-500 font-bold">$</span>
                 <input
                   type="number"
                   placeholder="10,000"
                   value={maxInput}
                   onChange={(e) => handleMaxChange(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-6 pr-2 py-2 text-xs font-bold text-slate-800 focus:outline-hidden focus:border-blue-500"
+                  className="w-full bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl pl-6 pr-2 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-hidden focus:border-blue-500"
                 />
               </div>
             </div>
@@ -152,35 +152,35 @@ export default function LeftSidebar({
         </div>
 
         {/* Get the App Card */}
-        <div id="get-app-card" className="bg-gray-50 rounded-2xl border border-gray-100 p-5 shadow-xs space-y-4">
+        <div id="get-app-card" className="bg-gray-50 dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 p-5 shadow-xs space-y-4">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Get the App</h3>
-            <p className="text-xs text-gray-500 font-medium">Buy and sell on the go easily</p>
+            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Get the App</h3>
+            <p className="text-xs text-gray-500 dark:text-slate-400 font-medium">Buy and sell on the go easily</p>
           </div>
           
           <div className="space-y-2.5">
             <a
               href="#"
-              className="flex items-center gap-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl p-3 shadow-xs hover:shadow-md transition-all group"
+              className="flex items-center gap-3 bg-slate-900 dark:bg-slate-800 hover:bg-slate-850 dark:hover:bg-slate-700 text-white rounded-xl p-3 shadow-xs hover:shadow-md transition-all group border dark:border-slate-700"
             >
               <div className="bg-white/10 p-1.5 rounded-lg group-hover:bg-white/15 transition-all text-white">
                 🤖
               </div>
               <div className="text-left">
-                <span className="text-[9px] font-medium text-gray-400 block uppercase tracking-wider">Get it on</span>
+                <span className="text-[9px] font-medium text-gray-400 dark:text-slate-400 block uppercase tracking-wider">Get it on</span>
                 <span className="text-xs font-bold font-sans">Google Play</span>
               </div>
             </a>
 
             <a
               href="#"
-              className="flex items-center gap-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl p-3 shadow-xs hover:shadow-md transition-all group"
+              className="flex items-center gap-3 bg-slate-900 dark:bg-slate-800 hover:bg-slate-850 dark:hover:bg-slate-700 text-white rounded-xl p-3 shadow-xs hover:shadow-md transition-all group border dark:border-slate-700"
             >
               <div className="bg-white/10 p-1.5 rounded-lg group-hover:bg-white/15 transition-all text-white">
                 🍎
               </div>
               <div className="text-left">
-                <span className="text-[9px] font-medium text-gray-400 block uppercase tracking-wider">Download on the</span>
+                <span className="text-[9px] font-medium text-gray-400 dark:text-slate-400 block uppercase tracking-wider">Download on the</span>
                 <span className="text-xs font-bold font-sans">App Store</span>
               </div>
             </a>

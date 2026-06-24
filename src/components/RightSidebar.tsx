@@ -24,6 +24,7 @@ interface RightSidebarProps {
 export default function RightSidebar({ onSelectCategory, selectedCategory }: RightSidebarProps) {
   const [promoteOpen, setPromoteOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const [promoSuccess, setPromoSuccess] = useState(false);
 
   const categories = [
     { name: "Vehicles", icon: Car, count: "12,540" },
@@ -35,16 +36,14 @@ export default function RightSidebar({ onSelectCategory, selectedCategory }: Rig
 
   const handlePromoteSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert(`Success! Your request for "${selectedPlan}" promotion has been received. Our team will boost your ad immediately!`);
-    setPromoteOpen(false);
-    setSelectedPlan(null);
+    setPromoSuccess(true);
   };
 
   return (
     <div className="w-full space-y-6">
       {/* Popular Categories */}
-      <div id="popular-categories-card" className="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs">
-        <h3 className="text-sm font-bold text-slate-900 mb-4">Popular Categories</h3>
+      <div id="popular-categories-card" className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 p-5 shadow-xs transition-colors duration-200">
+        <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-4">Popular Categories</h3>
         <div className="space-y-1">
           {categories.map((cat, idx) => {
             const CatIcon = cat.icon;
@@ -55,20 +54,24 @@ export default function RightSidebar({ onSelectCategory, selectedCategory }: Rig
                 key={idx}
                 onClick={() => onSelectCategory(cat.name)}
                 className={`w-full flex items-center justify-between p-2.5 rounded-xl transition-all cursor-pointer text-left group ${
-                  isSelected ? "bg-blue-50 text-blue-600 font-bold" : "hover:bg-gray-50 text-gray-700"
+                  isSelected
+                    ? "bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 font-bold"
+                    : "hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-slate-300"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <div className={`p-2 rounded-lg transition-colors ${
-                    isSelected ? "bg-blue-100 text-blue-600" : "bg-gray-50 text-gray-400 group-hover:bg-blue-50 group-hover:text-blue-600"
+                    isSelected
+                      ? "bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400"
+                      : "bg-gray-50 dark:bg-slate-850 text-gray-400 dark:text-slate-500 group-hover:bg-blue-50 dark:group-hover:bg-slate-700 group-hover:text-blue-600 dark:group-hover:text-blue-400"
                   }`}>
                     <CatIcon className="w-4 h-4" />
                   </div>
                   <span className="text-xs font-semibold">{cat.name}</span>
                 </div>
-                <div className="flex items-center gap-1.5 text-[10px] text-gray-400 font-bold">
+                <div className="flex items-center gap-1.5 text-[10px] text-gray-400 dark:text-slate-500 font-bold">
                   <span>{cat.count} ads</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-blue-500 transition-colors" />
+                  <ChevronRight className="w-3.5 h-3.5 text-gray-300 dark:text-slate-600 group-hover:text-blue-500 transition-colors" />
                 </div>
               </button>
             );
@@ -77,7 +80,7 @@ export default function RightSidebar({ onSelectCategory, selectedCategory }: Rig
 
         <button
           onClick={() => onSelectCategory("All")}
-          className="w-full text-center text-xs font-bold text-blue-600 hover:text-blue-700 transition-colors mt-4 block"
+          className="w-full text-center text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors mt-4 block cursor-pointer"
         >
           View All Categories
         </button>
@@ -126,47 +129,47 @@ export default function RightSidebar({ onSelectCategory, selectedCategory }: Rig
       </div>
 
       {/* Why Choose Us? */}
-      <div id="why-choose-us-card" className="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs">
-        <h3 className="text-sm font-bold text-slate-900 mb-5">Why Choose Us?</h3>
+      <div id="why-choose-us-card" className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 p-5 shadow-xs transition-colors duration-200">
+        <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-5">Why Choose Us?</h3>
         
         <div className="space-y-4">
           <div className="flex gap-3">
-            <div className="bg-blue-50 text-blue-600 p-2 h-fit rounded-lg">
+            <div className="bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 p-2 h-fit rounded-lg">
               <TrendingUp className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-slate-800">100% Free to Use</h4>
-              <p className="text-[10px] text-gray-400 font-medium leading-normal">No hidden charges or percentage cuts from your successful sales.</p>
+              <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">100% Free to Use</h4>
+              <p className="text-[10px] text-gray-400 dark:text-slate-400 font-medium leading-normal">No hidden charges or percentage cuts from your successful sales.</p>
             </div>
           </div>
 
           <div className="flex gap-3">
-            <div className="bg-blue-50 text-blue-600 p-2 h-fit rounded-lg">
+            <div className="bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 p-2 h-fit rounded-lg">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-slate-800">Trusted Community</h4>
-              <p className="text-[10px] text-gray-400 font-medium leading-normal">We verify our buyers and sellers profiles to maintain secure networking.</p>
+              <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">Trusted Community</h4>
+              <p className="text-[10px] text-gray-400 dark:text-slate-400 font-medium leading-normal">We verify our buyers and sellers profiles to maintain secure networking.</p>
             </div>
           </div>
 
           <div className="flex gap-3">
-            <div className="bg-blue-50 text-blue-600 p-2 h-fit rounded-lg">
+            <div className="bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 p-2 h-fit rounded-lg">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-slate-800">Secure Payments</h4>
-              <p className="text-[10px] text-gray-400 font-medium leading-normal">Integrated escrow ideas and safe hand-over guidelines for users.</p>
+              <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">Secure Payments</h4>
+              <p className="text-[10px] text-gray-400 dark:text-slate-400 font-medium leading-normal">Integrated escrow ideas and safe hand-over guidelines for users.</p>
             </div>
           </div>
 
           <div className="flex gap-3">
-            <div className="bg-blue-50 text-blue-600 p-2 h-fit rounded-lg">
+            <div className="bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 p-2 h-fit rounded-lg">
               <Headphones className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-slate-800">24/7 Support</h4>
-              <p className="text-[10px] text-gray-400 font-medium leading-normal">Dedicated support coordinators available at any time to troubleshoot.</p>
+              <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">24/7 Support</h4>
+              <p className="text-[10px] text-gray-400 dark:text-slate-400 font-medium leading-normal">Dedicated support coordinators available at any time to troubleshoot.</p>
             </div>
           </div>
         </div>
@@ -175,108 +178,135 @@ export default function RightSidebar({ onSelectCategory, selectedCategory }: Rig
       {/* Promotion Modal */}
       <AnimatePresence>
         {promoteOpen && (
-          <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+          <div className="fixed inset-0 bg-slate-900/40 dark:bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
             {/* Modal Box */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-gray-100 flex flex-col relative"
+              className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-gray-100 dark:border-slate-800 flex flex-col relative"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close Button */}
               <button
-                onClick={() => setPromoteOpen(false)}
-                className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 hover:bg-gray-100 p-1.5 rounded-full transition-colors cursor-pointer"
+                onClick={() => {
+                  setPromoteOpen(false);
+                  setPromoSuccess(false);
+                }}
+                className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800 p-1.5 rounded-full transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="p-6 sm:p-8 space-y-6">
-                <div className="text-center space-y-2">
-                  <div className="w-14 h-14 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-sm animate-bounce">
-                    🚀
+                {promoSuccess ? (
+                  <div className="text-center py-8 space-y-4">
+                    <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center text-4xl mx-auto shadow-sm animate-bounce">
+                      ✓
+                    </div>
+                    <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">Promotion Activated!</h3>
+                    <p className="text-xs text-gray-500 dark:text-slate-400 max-w-sm mx-auto font-medium">
+                      Your request for the <span className="font-bold text-orange-500">"{selectedPlan?.toUpperCase()}"</span> boost plan has been received. Our team is pushing your listing to the top right now!
+                    </p>
+                    <button
+                      onClick={() => {
+                        setPromoteOpen(false);
+                        setPromoSuccess(false);
+                        setSelectedPlan(null);
+                      }}
+                      className="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-6 py-2.5 rounded-xl cursor-pointer shadow-md transition-all"
+                    >
+                      Back to Marketplace
+                    </button>
                   </div>
-                  <h3 className="text-lg font-extrabold text-slate-950">Promote Your Listing</h3>
-                  <p className="text-xs text-gray-500 max-w-sm mx-auto font-medium">
-                    Boost your item to the top of the category and main page. Get up to 10x more inquiries!
-                  </p>
-                </div>
+                ) : (
+                  <>
+                    <div className="text-center space-y-2">
+                      <div className="w-14 h-14 bg-orange-100 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 rounded-full flex items-center justify-center text-3xl mx-auto shadow-sm animate-bounce">
+                        🚀
+                      </div>
+                      <h3 className="text-lg font-extrabold text-slate-950 dark:text-white">Promote Your Listing</h3>
+                      <p className="text-xs text-gray-500 dark:text-slate-400 max-w-sm mx-auto font-medium">
+                        Boost your item to the top of the category and main page. Get up to 10x more inquiries!
+                      </p>
+                    </div>
 
-                <form onSubmit={handlePromoteSubmit} className="space-y-4">
-                  {/* Promo Plans */}
-                  <div className="space-y-2.5">
-                    {[
-                      { id: "basic", title: "⚡ Standard Boost", price: "$5", desc: "Top of search for 3 days", color: "from-blue-500 to-indigo-600" },
-                      { id: "premium", title: "🔥 Hot Deal Premium", price: "$12", desc: "Category pin + daily notification push for 7 days", color: "from-amber-500 to-orange-600" },
-                      { id: "vip", title: "👑 Ultimate VIP Gold", price: "$29", desc: "Main hero banner slide spot + unlimited top-pins for 14 days", color: "from-yellow-500 to-amber-600" },
-                    ].map((plan) => (
-                      <div
-                        key={plan.id}
-                        onClick={() => setSelectedPlan(plan.id)}
-                        className={`border rounded-2xl p-4 flex items-center justify-between cursor-pointer transition-all ${
-                          selectedPlan === plan.id
-                            ? "border-orange-500 bg-orange-50/40 ring-1 ring-orange-500"
-                            : "border-gray-200 hover:border-gray-300 bg-white"
+                    <form onSubmit={handlePromoteSubmit} className="space-y-4">
+                      {/* Promo Plans */}
+                      <div className="space-y-2.5">
+                        {[
+                          { id: "basic", title: "⚡ Standard Boost", price: "$5", desc: "Top of search for 3 days", color: "from-blue-500 to-indigo-600" },
+                          { id: "premium", title: "🔥 Hot Deal Premium", price: "$12", desc: "Category pin + daily notification push for 7 days", color: "from-amber-500 to-orange-600" },
+                          { id: "vip", title: "👑 Ultimate VIP Gold", price: "$29", desc: "Main hero banner slide spot + unlimited top-pins for 14 days", color: "from-yellow-500 to-amber-600" },
+                        ].map((plan) => (
+                          <div
+                            key={plan.id}
+                            onClick={() => setSelectedPlan(plan.id)}
+                            className={`border rounded-2xl p-4 flex items-center justify-between cursor-pointer transition-all ${
+                              selectedPlan === plan.id
+                                ? "border-orange-500 bg-orange-50/40 dark:bg-orange-950/20 ring-1 ring-orange-500"
+                                : "border-gray-200 dark:border-slate-800 hover:border-gray-300 dark:hover:border-slate-700 bg-white dark:bg-slate-850"
+                            }`}
+                          >
+                            <div className="space-y-1 text-left">
+                              <span className="font-bold text-xs text-slate-900 dark:text-slate-100 block">{plan.title}</span>
+                              <p className="text-[10px] text-gray-400 dark:text-slate-400 font-medium">{plan.desc}</p>
+                            </div>
+                            <div className="text-right">
+                              <span className="font-extrabold text-sm text-orange-600 dark:text-orange-400">{plan.price}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Payment Details Mock */}
+                      {selectedPlan && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          className="border border-dashed border-gray-200 dark:border-slate-700 rounded-xl p-4 bg-gray-50 dark:bg-slate-950 space-y-2"
+                        >
+                          <span className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wide block">Mock Payment Information</span>
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="text"
+                              required
+                              placeholder="Cardholder Name"
+                              className="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs focus:outline-hidden text-slate-800 dark:text-slate-100"
+                            />
+                          </div>
+                          <div className="flex gap-2">
+                            <input
+                              type="text"
+                              required
+                              placeholder="Card Number"
+                              className="flex-3 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs focus:outline-hidden text-slate-800 dark:text-slate-100"
+                            />
+                            <input
+                              type="text"
+                              required
+                              placeholder="CVC"
+                              maxLength={3}
+                              className="flex-1 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs focus:outline-hidden text-slate-800 dark:text-slate-100 text-center"
+                            />
+                          </div>
+                        </motion.div>
+                      )}
+
+                      <button
+                        type="submit"
+                        disabled={!selectedPlan}
+                        className={`w-full py-3.5 rounded-xl font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                          selectedPlan
+                            ? "bg-orange-500 hover:bg-orange-600 text-white shadow-orange-500/10 hover:scale-[1.02] active:scale-[0.98]"
+                            : "bg-gray-100 dark:bg-slate-800 text-gray-400 dark:text-slate-600 cursor-not-allowed"
                         }`}
                       >
-                        <div className="space-y-1 text-left">
-                          <span className="font-bold text-xs text-slate-900 block">{plan.title}</span>
-                          <p className="text-[10px] text-gray-400 font-medium">{plan.desc}</p>
-                        </div>
-                        <div className="text-right">
-                          <span className="font-extrabold text-sm text-orange-600">{plan.price}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Payment Details Mock */}
-                  {selectedPlan && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      className="border border-dashed border-gray-200 rounded-xl p-4 bg-gray-50 space-y-2"
-                    >
-                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wide block">Mock Payment Information</span>
-                      <div className="flex items-center gap-2">
-                        <input
-                          type="text"
-                          required
-                          placeholder="Cardholder Name"
-                          className="w-full bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-xs focus:outline-hidden text-slate-800"
-                        />
-                      </div>
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          required
-                          placeholder="Card Number"
-                          className="flex-3 bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-xs focus:outline-hidden text-slate-800"
-                        />
-                        <input
-                          type="text"
-                          required
-                          placeholder="CVC"
-                          maxLength={3}
-                          className="flex-1 bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-xs focus:outline-hidden text-slate-800 text-center"
-                        />
-                      </div>
-                    </motion.div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={!selectedPlan}
-                    className={`w-full py-3.5 rounded-xl font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                      selectedPlan
-                        ? "bg-orange-500 hover:bg-orange-600 text-white shadow-orange-500/10 hover:scale-[1.02] active:scale-[0.98]"
-                        : "bg-gray-100 text-gray-400 cursor-not-allowed"
-                    }`}
-                  >
-                    Confirm & Boost Ad
-                  </button>
-                </form>
+                        Confirm & Boost Ad
+                      </button>
+                    </form>
+                  </>
+                )}
               </div>
             </motion.div>
           </div>
